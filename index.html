@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Departamento de Petén</title>
+
+  <style>
+    /* ======== RESET ======== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(180deg, #f5f7fa, #e9eef2);
+      color: #2c3e50;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ======== ANIMACIONES ======== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ======== ENCABEZADO ======== */
+    header {
+      background: linear-gradient(135deg, rgba(10,35,66,0.95), rgba(27,59,111,0.95)), 
+                  url('https://cdn.pixabay.com/photo/2019/11/06/18/18/tikal-4606347_1280.jpg') center/cover;
+      color: white;
+      text-align: center;
+      padding: 4rem 1rem 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      border-bottom: 6px solid #c5a349;
+      position: relative;
+      animation: slideIn 1s ease-out;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      z-index: 0;
+    }
+
+    header h1, header p, nav {
+      position: relative;
+      z-index: 1;
+    }
+
+    header img.escudo {
+      width: 90px;
+      display: block;
+      margin: 0 auto 15px;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4));
+    }
+
+    header h1 {
+      font-size: 2.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: #f0f0f0;
+      margin-top: 5px;
+    }
+
+    /* ======== NAVEGACIÓN ======== */
+    nav ul {
+      list-style: none;
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      padding: 10px 20px;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      backdrop-filter: blur(5px);
+    }
+
+    nav a:hover {
+      background-color: white;
+      color: #1b3b6f;
+      transform: translateY(-3px);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+
+    /* ======== CONTENIDO ======== */
+    main {
+      max-width: 1200px;
+      margin: 70px auto;
+      padding: 0 25px;
+    }
+
+    section {
+      background: white;
+      border-radius: 12px;
+      padding: 50px 40px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      margin-bottom: 60px;
+      animation: fadeIn 1.2s ease forwards;
+      opacity: 0;
+      animation-delay: 0.3s;
+      animation-fill-mode: forwards;
+    }
+
+    section h2 {
+      color: #1b3b6f;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      border-left: 6px solid #c5a349;
+      padding-left: 10px;
+    }
+
+    section p {
+      font-size: 1.05rem;
+      color: #444;
+      text-align: justify;
+    }
+
+    .imagen-principal {
+      width: 100%;
+      max-width: 700px;
+      border-radius: 10px;
+      margin-top: 25px;
+      border: 3px solid #c5a349;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      transition: transform 0.3s ease;
+    }
+
+    .imagen-principal:hover {
+      transform: scale(1.03);
+    }
+
+    /* ======== PIE DE PÁGINA ======== */
+    footer {
+      background-color: #0a2342;
+      color: white;
+      text-align: center;
+      padding: 1.8rem 1rem;
+      font-size: 0.95rem;
+      border-top: 4px solid #c5a349;
+      box-shadow: 0 -4px 10px rgba(0,0,0,0.2);
+    }
+
+    footer strong {
+      color: #e7c873;
+    }
+
+    /* ======== RESPONSIVO ======== */
+    @media (max-width: 900px) {
+      header h1 { font-size: 2.2rem; }
+      nav ul { flex-direction: column; gap: 10px; }
+      section { padding: 35px 25px; }
+      section h2 { font-size: 1.6rem; }
+      header img.escudo { width: 70px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img class="escudo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Coat_of_arms_of_Guatemala.svg/960px-Coat_of_arms_of_Guatemala.svg.png" alt="Escudo de Guatemala">
+    <h1>Departamento de Petén</h1>
+    <p>Guatemala • Tierra de historia y naturaleza</p>
+
+    <nav>
+      <ul>
+        <li><a href="inicio.html">Inicio</a></li>
+        <li><a href="sitios.html">Sitios Turísticos</a></li>
+        <li><a href="economia.html">Economía</a></li>
+        <li><a href="etnias.html">Etnias e Idiomas</a></li>
+        <li><a href="ubicacion.html">Ubicación</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Bienvenidos a Petén</h2>
+      <p>
+        El departamento de Petén es el más grande de Guatemala, reconocido por su extraordinaria riqueza natural y cultural.
+        Alberga vastas selvas tropicales, majestuosas ruinas mayas y una diversidad ecológica única. Es considerado
+        el corazón verde del país, un destino donde la historia y la naturaleza se encuentran en perfecta armonía.
+      </p>
+      <img src="https://www.guatemala.com/fotos/2025/03/El-recorrido-que-debes-hacer-si-visitas-Flores-Peten.webp" alt="Paisaje de Petén" class="imagen-principal">
+    </section>
+
+    <section>
+      <h2>Historia y Cultura</h2>
+      <p>
+        Petén fue el núcleo principal de la civilización maya. En su territorio se encuentran antiguas ciudades como Tikal,
+        Uaxactún y Yaxhá, testimonio de un pasado esplendoroso. Hoy, sus comunidades conservan tradiciones ancestrales,
+        combinadas con la vida moderna, reflejando una herencia cultural que continúa viva entre sus habitantes.
+      </p>
+      <img src="https://cdn-italiani-media.italiani.it/site-guatemala/sites/106/2020/12/Tikal.jpg" alt="Ruinas de Tikal" class="imagen-principal">
+    </section>
+  </main>
+
+  <footer>
+ <p>Sitio web creado por <strong>Gabriela Sarahi Molina Vela </strong> | Bach Computación</p>
+  </footer>
+
+  <script>
+    // Activar animaciones al cargar
+    window.addEventListener('load', () => {
+      document.querySelectorAll('section').forEach((sec, i) => {
+        sec.style.animationDelay = `${i * 0.3 + 0.3}s`;
+      });
+    });
+  </script>
+</body>
+</html>
